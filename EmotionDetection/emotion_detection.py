@@ -1,3 +1,5 @@
+
+"""Detect emotions in customer feedback using Watson NLP."""
 import json
 import requests
 
@@ -8,6 +10,18 @@ def emotion_detector(text_to_analyze):
     return the five emotion scores and
     the dominant emotion.
     """
+
+    empty_result = {
+        "anger": None,
+        "disgust": None,
+        "fear": None,
+        "joy": None,
+        "sadness": None,
+        "dominant_emotion": None
+    }
+
+    if not text_to_analyze or not text_to_analyze.strip():
+        return empty_result
 
     url = (
         "https://sn-watson-emotion.labs.skills.network"
@@ -31,6 +45,9 @@ def emotion_detector(text_to_analyze):
         headers=headers,
         timeout=15
     )
+
+    if response.status_code == 400:
+        return empty_result
 
     response.raise_for_status()
 
