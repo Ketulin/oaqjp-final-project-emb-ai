@@ -15,13 +15,14 @@ def render_index_page():
 
 @app.route("/emotionDetector")
 def emotion_analyzer():
-    """Analyze the given text and return emotion scores."""
+    """Return the emotion scores or an error message for invalid input."""
 
     text_to_analyze = request.args.get("textToAnalyze", "")
 
     response = emotion_detector(text_to_analyze)
 
-    if response["dominant_emotion"] is None:
+    dominant_emotion = response["dominant_emotion"]
+    if dominant_emotion is None:
         return "Invalid text! Please try again!"
 
     anger = response["anger"]
@@ -29,16 +30,15 @@ def emotion_analyzer():
     fear = response["fear"]
     joy = response["joy"]
     sadness = response["sadness"]
-    dominant_emotion = response["dominant_emotion"]
 
     return (
-        f"For the given statement, the system response is "
+        "For the given statement, the system response is "
         f"'anger': {anger}, "
         f"'disgust': {disgust}, "
         f"'fear': {fear}, "
         f"'joy': {joy} and "
         f"'sadness': {sadness}. "
-        f"The dominant emotion is "
+        "The dominant emotion is "
         f"<strong>{dominant_emotion}</strong>."
     )
 
